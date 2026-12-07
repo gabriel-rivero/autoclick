@@ -1,0 +1,22 @@
+[package]
+name = "autoclick"
+version = "0.1.0"
+edition = "2021"
+description = "Always-on-top HUD that runs configurable input macros"
+license = "MIT"
+
+[[bin]]
+name = "autoclick"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.36", default-features = false, features = ["glow", "default_fonts"] }
+enigo = "0.6.1"
+global-hotkey = "0.10.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
